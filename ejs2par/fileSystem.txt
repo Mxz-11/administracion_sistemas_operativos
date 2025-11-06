@@ -1,0 +1,44 @@
+1 -> Suppose an application needs to create a single-use temporary file while it is running.
+This file will not be needed anymore once the application has finished its execution.
+What would be the most appropriate directory to create this file?
+
+/temp
+
+2 -> Suppose we have created an application that needs a system-wide configuration file.
+What directory would you use to create this file?
+
+/etc
+
+3 -> Suppose you work for a company, called Acme, and your company has developed an
+application called RoadrunnerTracker. All the application files will be in a single
+directory, so we will have the binaries, libraries, and configuration files together. What
+directory would be the most appropriate to install this application?
+
+/opt
+
+4 -> We are going to install manually a PDF viewer in our system. The application consists
+of a single binary file called acroread that depends on libraries that are already
+installed in our system. We want this application to be available to all the users of the
+system. What directory would be the most appropriate to install it? What permissions
+should have this file?
+
+/usr/local/bin
+
+5 -> We have just installed Python in our system using a package from the distribution.
+What directory do you think the application has been installed in?
+
+/usr/bin
+
+6 -> We have plugged a USB disk to our laptop. This USB disk has only one partition and the
+system has created the device file /dev/sdb1 to identify it. What directory would be
+the most appropriate to mount this device? What command would you use to mount
+the disk into that directory? Does this command need root permissions?
+
+/mnt
+sudo mount /dev/sdb1 /mnt
+yes
+
+7 -> Use apt to install an application called cmatrix. Check where this application has been
+installed.
+
+sudo apt install cmatrix

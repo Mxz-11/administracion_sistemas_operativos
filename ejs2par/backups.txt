@@ -1,0 +1,111 @@
+1 ->
+backup.sh:
+    #!/bin/bash
+
+    # Parameters
+    source_dir="$1"        # Source directory for the backup
+    destination_dir="$2"   # Destination directory for the backups
+    backup_level="$3"      # Backup level (0 = full, 1+ = incremental)
+    tar_name="backup_${backup_level}_$(date +%Y%m%d_%H%M%S).tgz" # Unique tar name
+    snapshot_file="$destination_dir/snapshot_${backup_level}.snar"
+
+    # Handle level 0 (full backup)
+    if [ "$backup_level" -eq 0 ]; then
+        echo "Performing full backup (level 0)"
+        rm -f "$snapshot_file" # Start with a fresh snapshot for full backups
+
+    # Handle incremental backups
+    else
+        previous_snapshot="$destination_dir/snapshot_$(($backup_level - 1)).snar"
+        if [ -f "$previous_snapshot" ]; then
+            echo "Using previous snapshot: $previous_snapshot"
+            cp "$previous_snapshot" "$snapshot_file" # Copy previous snapshot
+        else
+            echo "No previous snapshot found. Creating fresh incremental backup."
+            rm -f "$snapshot_file"
+        fi
+    fi
+
+    # Create the backup
+    echo "Creating backup: $destination_dir/$tar_name"
+    tar cz --listed-incremental="$snapshot_file" -f "$destination_dir/$tar_name" "$source_dir"
+
+    # Verify if the backup succeeded
+    if [ $? -eq 0 ]; then
+        echo "Backup completed successfully: $destination_dir/$tar_name"
+    else
+        echo "Error: Backup failed."
+        exit 1
+    fi
+
+To schedule the backups, edit the cron jobs using crontab -e and add the following lines:
+    # Every Sunday at 8 pm: Level 0 backup
+    0 20 * * 7 /path/to/backup.sh
+
+    # Every Monday and Thursday at 3 am: Level 1 backup
+    0 3 * * 1,4 /path/to/backup.sh
+
+    # Every Tuesday and Friday at 2 am: Level 2 backup
+    0 2 * * 2,5 /path/to/backup.sh
+
+    # Every Wednesday and Saturday at 1 am: Level 3 backup
+    0 1 * * 3,6 /path/to/backup.sh
+
+
+2->
+    To restore the latest backup after a system crash, you would need to identify and extract
+    the most recent full backup (level 0) and then apply all subsequent incremental backups (levels 1, 2, etc.)
+    in the correct order.
+    backup_0_20230107_200000.tgz  # Level 0 (Sunday, 8 PM)
+    backup_1_20230109_030000.tgz  # Level 1 (Monday, 3 AM)
+    backup_3_20230110_010000.tgz  # Level 3 (Wednesday, 1 AM)
+    backup_2_20230113_020000.tgz  # Level 2 (Friday, 2 AM)
+
+3->
+    #!/bin/bash
+
+    # Variables
+    source_dir="$1"        # Source directory for the backup
+    destination_dir="$2"   # Destination directory for the backups
+    backup_level="$3"      # Backup level (0 = full, 1+ = incremental)
+    tar_name="backup_${backup_level}_$(date +%Y%m%d_%H%M%S).tgz" # Unique tar name
+    snapshot_file="$destination_dir/snapshot_${backup_level}.snar"
+
+    # Handle level 0 (full backup)
+    if [ "$backup_level" -eq 0 ]; then
+        echo "Performing full backup (level 0)"
+        rm -f "$snapshot_file" # Start with a fresh snapshot for full backups
+
+    # Handle incremental backups
+    else
+        previous_snapshot="$destination_dir/snapshot_$(($backup_level - 1)).snar"
+        if [ -f "$previous_snapshot" ]; then
+            echo "Using previous snapshot: $previous_snapshot"
+            cp "$previous_snapshot" "$snapshot_file" # Copy previous snapshot
+        else
+            echo "No previous snapshot found. Creating fresh incremental backup."
+            rm -f "$snapshot_file"
+        fi
+    fi
+
+    # Create a list of files smaller than 1 MB
+    temp_file_list=$(mktemp)
+    find "$source_dir" -type f -size -1M > "$temp_file_list"
+
+    # Create the backup
+    echo "Creating backup: $destination_dir/$tar_name"
+    tar cz --listed-incremental="$snapshot_file" -T "$temp_file_list" -f "$destination_dir/$tar_name"
+
+    # Cleanup
+    rm -f "$temp_file_list"
+
+    # Verify if the backup succeeded
+    if [ $? -eq 0 ]; then
+        echo "Backup completed successfully: $destination_dir/$tar_name"
+    else
+        echo "Error: Backup failed."
+        exit 1
+    fi
+
+4->
+    

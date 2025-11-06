@@ -1,0 +1,3 @@
+sftp -P 50389 usjlab_so@ml-lab-fb13e036-2455-4cd3-bc6a-c9c9610b579e.westeurope.cloudapp.azure.com
+    put para poner
+    get para descargar

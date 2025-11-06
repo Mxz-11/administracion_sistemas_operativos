@@ -1,0 +1,19 @@
+cmatrix
+curl parrot.live
+neofetch                //ver info del sistema
+htop                    //ver procesos
+cowsay texto            //texto es el texto que quieras
+figlet texto            //texto es el texto que quieras
+sl                  //sale un tren
+telnet towel.blinkenlights.nl   //para ver la guerra de las galaxias
+oneko           //Pone un gato
+tetris-bsd          //para jugar al tetris
+
+bbdd //para lanzar con XAMPP: Apache, MySQL, ProFTPD
+bbddstop //para matar los procesos XAMPP: Apache, MySQL, ProFTPD
+
+
+Páginas para aprender Linux:
+    OverTheWire -> ssh y demás tecnologías 
+    Linux Survival -> Comandos terminal
+    Terminus -> Juego con comandos de terminal

@@ -1,0 +1,13 @@
+1 ->1-> profe@ks3307896:/shared$ echo Hello > d1/f2 //FUNCIONA
+    2-> profe@ks3307896:/shared$ mv d2/file d1/file_new //NO FUNCIONA
+    3-> profe@ks3307896:/shared$ mv d1/f1 d1/f2 //FUNCIONA
+    4-> jaortega@ks3307896:/shared$ touch d2/fileASO ---> rw-r--r-- aso (group), jaortega (owner)
+    5-> aso@ks3307896:/shared$ mv d2 d3 //NO FUNCIONA
+
+2 ->1->No, no tiene permisos de escritura en file1
+    2->No, no tiene permisos de w en dir1
+    3->Si, tiene permisos en dir1 y en file1
+    4->No, el directorio origen tiene el sticky bit activo
+    5->No, no tiene w en file3
+    6->Si
+    7->No, no tiene w en dir1

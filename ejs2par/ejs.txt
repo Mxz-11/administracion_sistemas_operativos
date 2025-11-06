@@ -1,0 +1,18 @@
+1: /tmp directory
+2: /etc directory
+3: /opt directory
+    not local/bin we can only place binaries. Not directories, librearies...
+4: /local/bin directory (primera pregunta)
+
+5: usr/bin 
+6: media or mnt as is a USB disk both can be correct
+   sudo mount /dev/sdb1 /media
+
+7: sudo apt install cmatrix
+   which cmatrix -> /usr/bin
+
+8: copiar el link al archivo.
+   mkdir moonbuggy | cd moonbuggy
+   wget url_del_archivo
+   descargar las dependencias
+   

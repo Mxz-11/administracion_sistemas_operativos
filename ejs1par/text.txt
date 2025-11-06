@@ -1,0 +1,7 @@
+This is a text file to
+check if the
+script works properly.
+If it works,
+then it will print
+the longest lines in words
+and in characters.

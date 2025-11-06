@@ -1,0 +1,364 @@
+#Ejercicios shell
+1: echo Hello $USER
+
+2: export -p 
+
+3: wc -l /var/log/messages
+
+4: wc -l /var/log/messages > file.txt
+
+5: echo The number of lines is $(wc -l /var/log/messages) > files.txt
+
+6: date > 6.txt | ls >> file.txt
+
+7: w | sort
+
+8: history 3
+
+9: 
+
+10: logged_users=$(who | wc -l) //PARA CREAR LA VARIABLE
+    export logged_users //PARA LA VARIABLE PUEDA USARSE EN OTRAS SUBSHELLS
+    //AL CAMBIAR LA VARIABLE EN UNA SUBSHELL SE QUEDA EL CAMBIO EN ESA SUBSHELL, NO EN LA PADRE
+
+11: variable=4  //CREAR LA VARIABLE
+    variable=$((variable*4))    //MULTIPLICAR LA VARIABLE POR 4
+    echo $variable  //MOSTRAR EL CONTENIDO DE LA VARIABLE
+
+12: echo -n $USER | wc -m
+
+13: sort << "End of the command"
+
+14: find /data -name “*.txt”
+    find /data -name *.txt
+    //EL QUE TIENE "" VA A BUSCAR EN EL DIR Y SUBDIRECTORIOS CUALQUIER COSA QUE ACABE POR .TXT MIENTRAS QUE EL OTRO
+    //SUSTITUYE DE FORMA INMEDIATA *.TXT POR EL NOMBRE DE CUALQUIER ARCHIVO QUE TENGA EXTENSION .TXT EN EL DIR O EN 
+    //SUBDIRECTORIOS. POR LO QUE PUEDE DAR ERROR O SIMPLEMENTE NO MOSTRAR TODOS LOS ARCHIVOS ACABADOS EN .TXT
+
+15: ls m* > file.txt
+
+16: find / -type f -name "m*" | wc -l > file.txt
+    //CUENTA TODOS LOS ARCHIVOS Y LOS METE EN FILE.TXT
+
+17: SE TIENE: 
+    $ ls
+    a ab abc cba
+    $ x=*
+    $ echo ‘$x’ //LAS COMILLAS SIMPLES ELIMINAN LA ACCIÓN DEL CARACTER $ 
+    $x
+    $ echo “$x” //LAS COMILLAS DOBLES PERMITEN LA ACCION DEL CARACTER $, POR LO QUE MUESTRA LO QUE HAY (LOS ARCHIVOS/DIRECTORIOS EN EL DIR ACTUAL)
+    A AB ABC CBA
+    $ echo $x   //SE MUESTRA LO QUE HAY EN LA VARIABLE X, QUE ES LO QUE HAY EN EL DIRECTORIO ACTUAL
+    A AB ABC CBA
+
+18: find /etc -type f -name "*.conf" | wc -l
+
+19: cat > names.txt << END  //HE PUESTO END, PERO PODRÍA HABER SIDO CUALQUIER TAG.
+
+20: cat dirs.txt | xargs mkdir  //MUESTRAS EL CONTENIDO DEL FICHERO Y ESE CONTENIDO CON xargs PILLAS CADA LINEA Y SE LA METES A UN mkdir
+
+21: NO, NO FUNCIONA SI LOS DIRECTORIOS TIENEN ESPACIOS. ASÍ QUE HAY QUE MODIFICAR EL COMANDO.
+    cat dirs.txt | xargs -d '\n' mkdir //AQUÍ HACES EXACTAMENTE LO MISMO QUE ANTES, COGIENDO LA LINEA ENTERA PARA EL COMANDO xargs. -d '\n' HACE
+    QUE PILLE COMO DELIMITADOR EL \n QUE ES EL SALTO DE LINEA
+
+22: mkdir newDir && cd newDir
+    touch file1 file10 file11 file2 File2 File3 file33 fileAB filea fileA fileAAA file\( "file 2"
+    ls file*
+    ls File*
+    ls file*[0-9]
+    ls file*[a-zA-Z]
+    ls File[0-9]*   //EN CASO DE QUE EL QUINTO CARACTER SEA EL 6 (EMPIECE POR 0...) ENTONCES SERÍA ls File?[0-9]*
+    ls File[0-9]
+    ls [a-zA-Z]*[0-9]
+    ls ?????
+    ls [fF]*[3A]
+    ls f[iR]*[0-9]
+    ls [^F]*
+
+23: echo *  //MOSTRARÍA TODOS LOS ARCHIVOS Y DIRECTORIOS CONTENIDOS EN EL DIRECTORIO ACTUAL
+    echo *[!0-9]    //MOSTRARÍA TODOS LOS ARCHIVOS Y DIRECTORIOS QUE NO ACABEN EN DIGITO
+    echo m[a-df-z]* //MOSTRARÍA TODOS LOS ARCHIVSO Y DIRECTORIOS LOS QUE EMPIECEN POR m TENGAN DE SEGUNDO CARACTER CUALQUIER LETRA MINUSCULA QUE NO SEA UNA e
+    echo [A-Z]* //MOSTRARÍA TODOS LOS ARCHIVOS Y DIRECTORIOS QUE EMPIECEN POR UNA LETRA MAYUSCULA
+    echo jan*   //MOSTRARÍA TODOS LOS ARCHIVOS Y DIRECTORIOS QUE EMPIECE POR LA CADENA jan
+    echo *.*    //MOSTRARÍA TODOS LOS ARCHIVOS Y DIRECTORIOS QUE TENGAN UN . EN SUS NOMBRES
+    echo ?????  //MOSTRARÍA TODOS LOS ARCHIVOS Y DIRECTORIOS QUE TENGAN 5 CARACTERES
+    echo *02    //MOSTRARÍA TODOS LOS ARCHIVOS Y DIRECTORIOS QUE ACABEN EN LA CADENA 02
+    echo jan?? feb?? mar??` //MOSTRARÍA TODOS LOS ARCHIVOS Y DIRECTORIOS QUE EMPIECEN POR jan, feb O mar Y TENGAN 2 CARACTERES MÁS
+    echo [fjm][ae][bnr]*    //MOSTRARÍA TODOS LOS ARCHIVOS Y DIRECTORIOS QUE EMPIECEN POR f,j o m. CONTINUEN CON a O e Y COMO TERCER DIGITO TENGAN b, n O r.
+
+24: • ls | wc -l  //CUENTA EL NUM DE ARCHIVOS EN EL DIRECTORIO ACTUAL
+    • rm ???    //ELIMINA LOS ARCHIVOS QUE TIENEN EXACTAMENTE 3 CARACTERES
+    • who | wc -l   //CUENTA EL NUM DE USUARIOS EN EL SO
+    • mv progs/* /users/steve/backup    //MUEVE TODOS LOS ARCHIVOS DEL DIRECTORIO progs AL DIRECTORIO /users/steve/backup
+    • ls *.c | wc -l    //CUENTA EL NUM DE ARCHIVO EN EL DIRECTORIO ACTUAL QUE TERMINAN CON .c
+    • rm *.o    //ELIMINA LOS ARCHIVOS QUE ACABEN POR .o
+    • who | sort    //ORDENA ALFABETICAMENTE LOS USUARIOS QUE HAY EN EL SO
+    • cd; pwd   //PRIMERO CAMBIA EL DIRECTORIO AL HOME Y LUEGO MUESTRA LA RUTA
+    • cp memo1 ..   //COPIA EL ARCHIVO memo1 AL DIRECTORIO PADRE
+    • plotdata 2>errors //REDIRIGE LA SALIDA DE ERROR DE UN COMANDO AL FICHERO errors
+
+25. Suppose you were in a directory with the following files:
+$ ls
+arsenal
+chelsea
+manchester city
+tottenham hotspurs
+How many arguments would be sent to the shell in each of the following cases?
+• echo *    //Quita el asterisco por todos los archivos que haya en el directorio actual
+• echo "*"  //Muestra un asterisco * tal cual, porque "" elimina cualquier cosa
+• echo [ac]*    //Pilla todo empezando por a o c, asique 2. arsenal y chelsea
+• echo *\ * //Pilla 0 o mas caracteres un espacio y 0 o mas caracteres. tottenham hotspurs y manchester city.
+
+26: como primero evalua la redirección y el fichero se borra al hacer el '>'. Se borra el fichero y por tanto, cat no muestra nada, sort no se hace
+y por último wc -l cuenta 0 lineas. Por tanto el fichero acaba con 0 dentro. La redirección se evalua lo primero!!!!!!!
+
+
+#Ejercicios scripting
+1: DADO EL SCRIPT, AL EJECUTAR ./list.sh b* Y NO HABER NINGÚN DIRECTORIO NI ARCHIVO EN QUE COINCIDA CON EL PATRÓN b* EL SCRIPT MOSTRARÁ
+    EL PATRÓN b* POR PANTALLA.
+
+2: DADO EL SCRIPT, QUE MUESTRA POR PANTALLA $#. LA EJECUCIÓN DEL SCRIPT DARÁ COMO SALIDA POR PANTALLA 4.
+
+3: 
+    #!/bin/bash
+
+    if [ $# -eq 0 ]; then
+        echo Usage: $0 arguments
+        exit 1 #CUALQUIER NUMERO QUE NO SEA EL PUTO 0
+    fi
+
+    i=1
+
+    for args in $@; do
+        echo "Parameter $i:" $args
+        i=$((i+1))
+    done
+
+4:
+    #!/bin/bash
+
+    current_dir=$(pwd)
+    depth=0
+
+    while [ "$current_dir" != "/" ]; do
+        cd ..
+        depth=$((depth+1))
+        current_dir=$(pwd)
+    done
+
+    echo the depth of the directory is: $depth
+
+
+    #OTRA FORMA DE HACER EL MISMO EJERCICIO
+
+    #depth2=$(pwd | tr '/' '\n' | wc -l)
+    #depth2=$((depth2-1))
+    #echo the depth of the directory is: $depth2
+
+5:
+    #!/bin/bash
+
+    if [ $# -ne 1 ]; then
+        echo Usage: $0 text_file
+        exit 1 #CUALQUIER NUMERO QUE NO SEA EL PUTO 0
+    fi
+
+    lineNum=1
+
+    while read line; do
+        lineNum=$(($lineNum+1))
+    done < $1
+
+    echo El numero de lineas es $lineNum
+
+6:
+    #!/bin/bash
+
+    if [ $# -ne 1 ]; then
+        echo Usage: $0 text_file
+        exit 1 #CUALQUIER NUMERO QUE NO SEA EL PUTO 0
+    fi
+
+    lineNum=1
+
+    while read line; do
+        echo $lineNum : $line
+        lineNum=$(($lineNum+1))
+    done < $1 #changing the stdin to the arguments
+
+    #OTRA FORMA DE HACERLO CON AWK (NO RECOMENDABLE)
+    #awk 'BEGIN { lines=0; } { lines++; print lines ": " $0 }' $1
+
+7:
+    #!/bin/bash
+
+    if [ $# -ne 1 ] && [ $# -ne 2 ]; then
+        echo Usage: $0 text_file [outfile]
+        exit 1
+    fi 
+
+    echo -n > $2    #truncar el fichero para que no haya nada
+
+    prev_line=""
+    first=1 #booleano para ver que es la primera linea
+
+    while read line; do
+        if [ $first -eq 1 ] || [ "$line" != "$prev_line" ]; then
+            if [ $# -eq 1 ]; then
+                echo $line
+            else
+                echo $line >> $2
+            fi
+            first=0
+        fi
+        prev_line=$line
+    done < $1
+
+
+
+    #OTRA FORMA DE HACERLO MÁS FACIL
+    #remove_repeated(){
+    #   while read line; do
+    #       if [ $first -eq 1 ] || [ "$line" != "$prev_line" ]; then
+    #            echo $line
+    #            fist=0
+    #       fi
+    #       prev_line=$line
+    #   done < $1
+    #}
+    #if [ $# -eq 1 ]; then
+    #   remove_repeated $1
+    #else
+    #   remove_repeated $1 > $2
+    #fi
+
+8:
+    #!/bin/bash
+
+    dirDest="$HOME/etc_backup"
+    mkdir -p "$dirDest"
+
+    for file in /etc/*; do
+        if [ -f "$file" ]; then
+            cp "$file" "$dirDest"
+        fi
+    done
+
+9:
+    #!/bin/bash
+
+    if [ $# -lt 2 ]; then
+        echo "Usage: $0 [-d] [-f] directory"
+        exit 1
+    fi
+
+    #VARIABLES BOOLEANAS PARA CONTROLAR LOS FLAGS
+    count_dirs=0
+    count_files=0
+    #VARIABLE PARA GUARDAR EL DIRECTORIO A BUSCAR
+    target_dir=""
+
+    for arg in "$@"; do
+        case $arg in
+            -d)
+                #ACTIVAMOS EL FLAG
+                count_dirs=1
+                echo Counting directories
+                ;;
+            -f)
+                #ACTIVAMOS EL FLAG
+                count_files=1
+                echo Counting files
+                ;;
+            *)
+                #GUARDAMOS EL DIRECTORIO A BUSCAR
+                if [ -d "$arg" ]; then
+                    target_dir="$arg"
+                fi
+                ;;
+        esac
+    done
+
+    #CONFIRMAMOS QUE EL DIRECTORIO EXISTA
+    if [ -z "$target_dir" ]; then
+        echo "Error: A valid directory must be provided."
+        exit 1
+    fi
+
+    #BUSCAMOS CON FIND LOS DIRECTORIOS
+    if [ $count_dirs -eq 1 ]; then
+        num_dirs=$(find "$target_dir" -type d | wc -l)
+        echo "Number of directories: $num_dirs"
+    fi
+
+    #BUSCAMOS CON FIND LOS ARCHIVOS
+    if [ $count_files -eq 1 ]; then
+        num_files=$(find "$target_dir" -type f | wc -l)
+        echo "Number of files: $num_files"
+    fi
+
+    #SUMAMOS EL TOTAL EN CASO QUE AMBOS FLAGS ESTEN ACTIVOS
+    if [ $count_dirs -eq 1 ] && [ $count_files -eq 1 ]; then
+        total=$((num_dirs + num_files))
+        echo "Total number of items: $total"
+    fi
+
+10:
+    #!/bin/bash
+
+    IFS=';'
+    while read -r name phone; do
+        echo $name
+    done < phonebook.txt
+
+    #OTRAS FORMAS DE HACERLO
+
+    #cut -d ';' -f 1  phonebook.txt | uniq
+    #sed 's/;.*$//' phonebook.txt | uniq
+    #awk -F ';' '{ print $1; } phonebook.txt | uniq
+
+
+Examen
+40% teoría: preguntas cortas sobre temas 1 y 2. Ejercicios sobre temas 2.1, 2.2 y 2.3
+60% practica: hacer 2 scripts (.sh)
+
+
+Enviar y traer mierdas de la VM
+se queda donde has hecho el sftp
+
+    sftp -P 50389 usjlab_so@ml-lab-fb13e036-2455-4cd3-bc6a-c9c9610b579e.westeurope.cloudapp.azure.com
+    put para poner
+    get para descargar
+
+CARACTERES ESPECIALES (HAY QUE PONER \ DELANTE PARA MOSTRARLOS)
+.
+*
++
+?
+|
+^
+$
+(
+)
+{
+}
+[
+]
+\
+
+
+while read line; do
+    chars_line=$(wc -m $line)
+    words_line=$(wc -w $line)
+    i=$((i+1))
+    if [ $chars_max_line -lt $chars_line ]; then
+        chars_max_line=$chars_line
+        max_line_chars=$i
+        continue
+    fi
+    if [ $words_max_line -lt $words_line ]; then
+        words_max_line=$words_line
+        words_line=$i
+        continue
+    fi
+done < $1

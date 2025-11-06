@@ -1,0 +1,10 @@
+Jeff Bezos;177000;Amazon
+Elon Musk;151000;Tesla y Space X
+Bernard Arnault;150000;LVMH
+Bill Gates;124000;Microsoft
+Mark Zuckerberg;97000;Facebook
+Warren Buffett;96000;Berkshire Hathaway
+Larry Ellison;93000;Software Technology
+Larry Page;91500;Google
+Sergey Brin;89000;Google
+Mukesh Ambani;84500;Negocio diversificado
